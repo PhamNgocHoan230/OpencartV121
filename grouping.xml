@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Master Suite">
+        <!--Nếu không chỉ định bất kỳ group nào, ví dụ như trong file XML bạn không ghi group, thì điều gì sẽ xảy ra?
+        ➡ Khi đó tất cả các test case sẽ được chạy mặc định.
+        Nói cách khác:
+        Nếu không chỉ định group
+        thì tất cả các group đều sẽ được chạy-->
+    <groups>
+        <run>
+            <include name="Sanity"/> <!--chỉ định-->
+            <include name=""/>
+            <exclude name=""/> <!--loại trừ-->
+        </run>
+    </groups>
+
+<!--    listener để sau group-->
+    <listeners>
+        <listener class-name="utilities.ExtentReportManager"></listener>
+    </listeners>
+
+    <test thread-count="5" name="Test">
+        <parameter name="os" value="Windows"/>
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="testCases.TC001_AccountRegistrationTest"/>
+            <class name="testCases.TC002_LoginTest"/>
+<!--            <class name="testCases.TC003_LoginDDT"/>-->
+        </classes>
+    </test> <!-- Test -->
+</suite> <!-- Suite -->
+<!--Cách chạy lại các Test Case bị Fail trong TestNG
+Ví dụ, bạn có 100 test case. Trong lần chạy đầu tiên, 90 test case chạy thành công (pass) và 10 test case bị lỗi (fail). Sang lần chạy thứ hai, tôi chỉ muốn chạy lại đúng 10 test case bị fail đó thôi. Làm thế nào để thực hiện việc này?
+
+Nếu bạn chạy lại file XML gốc (như master.xml), theo mặc định nó sẽ thực thi lại toàn bộ 100 test case. Việc mở file XML ra, xóa thủ công 90 test case pass và chỉ giữ lại 10 test fail là một công việc rất tốn thời gian và nhàm chán. Tôi không muốn phải chỉnh sửa bất kỳ thứ gì trong file XML gốc cả.
+
+Rất may, TestNG cung cấp một tính năng tự động cực kỳ hữu ích cho việc này. Hãy xem ví dụ sau:
+
+Lần chạy 1: Tôi chạy file master.xml gồm 2 test case. Giả sử test "Đăng ký tài khoản" pass, nhưng test "Đăng nhập" bị fail. Báo cáo sinh ra sẽ ghi nhận 1 pass, 1 fail.
+
+Sửa lỗi: Bây giờ tôi sẽ đi sửa lỗi của test "Đăng nhập" (ví dụ: cập nhật lại cho đúng mật khẩu trong file cấu hình).
+
+Lần chạy 2 (Chỉ chạy test fail): Lúc này, thay vì chạy lại master.xml, bạn hãy làm mới (refresh) project và mở thư mục test-output. Bên trong thư mục này, TestNG đã tự động tạo sẵn một file có tên là testng-failed.xml.
+
+Cách hoạt động của file testng-failed.xml:
+
+Tự động ghi nhận: Mỗi khi một quá trình chạy (suite) kết thúc, TestNG tự động gom tất cả các test case/method bị fail và đưa vào file testng-failed.xml này. Bạn không cần phải làm gì thủ công cả.
+
+Thực thi trực tiếp: Bạn chỉ cần mở và chạy trực tiếp file testng-failed.xml. Nó sẽ chỉ chạy duy nhất test case "Đăng nhập" (test bị fail lúc nãy). Và vì bạn đã sửa lỗi, lần này nó sẽ pass.
+
+Hành vi lưu trữ (Lưu ý quan trọng): Sau khi test "Đăng nhập" đã pass ở lần chạy lại, nếu bạn kiểm tra file testng-failed.xml, bạn sẽ thấy thông tin của test case này vẫn còn nằm trong đó. Tại sao lại như vậy? Vì theo mặc định, TestNG sẽ không xóa dữ liệu trong file này ngay khi nó pass. Dữ liệu cũ sẽ được giữ nguyên cho đến khi có một đợt chạy suite mới phát sinh ra các lỗi (fail) mới, khi đó file mới bị ghi đè.-->

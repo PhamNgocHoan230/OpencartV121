@@ -1,0 +1,62 @@
+12:51:21.096 [main] INFO  org.testng.internal.Utils - [TestNG] Running:
+  D:\automationtest\OpencartV121\grouping.xml
+
+12:51:23.967 [main] INFO  testCases.TC002_LoginTest - ****** Starting TC_002_LoginTest ******
+12:59:23.113 [main] DEBUG org.testng.TestNG - suiteXmlPath: "D:\automationtest\OpencartV121\test-output\testng-failed.xml"
+12:59:23.307 [main] INFO  org.testng.internal.Utils - [TestNG] Running:
+  D:\automationtest\OpencartV121\test-output\testng-failed.xml
+
+12:59:29.171 [main] INFO  testCases.TC002_LoginTest - ****** Starting TC_002_LoginTest ******
+12:59:30.506 [main] INFO  testCases.TC002_LoginTest - ****** Finished TC_002_LoginTest ******
+19:05:32.993 [main] DEBUG org.testng.TestNG - suiteXmlPath: "D:\automationtest\OpencartV121\master.xml"
+19:05:33.252 [main] INFO  org.testng.internal.Utils - [TestNG] Running:
+  D:\automationtest\OpencartV121\master.xml
+
+19:06:41.360 [main] DEBUG org.testng.TestNG - suiteXmlPath: "D:\automationtest\OpencartV121\master.xml"
+19:06:41.741 [main] INFO  org.testng.internal.Utils - [TestNG] Running:
+  D:\automationtest\OpencartV121\master.xml
+
+19:10:27.767 [main] DEBUG org.testng.TestNG - suiteXmlPath: "D:\automationtest\OpencartV121\master.xml"
+19:10:28.090 [main] INFO  org.testng.internal.Utils - [TestNG] Running:
+  D:\automationtest\OpencartV121\master.xml
+
+19:22:04.011 [main] DEBUG org.testng.TestNG - suiteXmlPath: "D:\automationtest\OpencartV121\master.xml"
+19:22:04.327 [main] INFO  org.testng.internal.Utils - [TestNG] Running:
+  D:\automationtest\OpencartV121\master.xml
+
+19:22:21.212 [main] INFO  testCases.TC001_AccountRegistrationTest - ***** Starting TC001_AccountRegistrationTest *****
+19:22:21.423 [main] INFO  testCases.TC001_AccountRegistrationTest - Clicked on MyAccount Link 
+19:22:22.663 [main] INFO  testCases.TC001_AccountRegistrationTest - Clicked on Register Link 
+19:22:22.669 [main] INFO  testCases.TC001_AccountRegistrationTest - Providing customer details...
+19:22:24.330 [main] INFO  testCases.TC001_AccountRegistrationTest - Validating expected message...
+19:22:24.390 [main] INFO  testCases.TC001_AccountRegistrationTest - ***** Finished TC001_AccountRegistrationTest *****
+19:22:32.901 [main] INFO  testCases.TC002_LoginTest - ****** Starting TC_002_LoginTest ******
+19:22:34.816 [main] INFO  testCases.TC002_LoginTest - ****** Finished TC_002_LoginTest ******
+18:39:22.782 [main] DEBUG org.testng.TestNG - suiteXmlPath: "D:\automationtest\OpencartV121\master.xml"
+18:39:23.005 [main] INFO  org.testng.internal.Utils - [TestNG] Running:
+  D:\automationtest\OpencartV121\master.xml
+
+18:39:29.833 [main] INFO  testCases.TC001_AccountRegistrationTest - ***** Starting TC001_AccountRegistrationTest *****
+18:39:29.946 [main] INFO  testCases.TC001_AccountRegistrationTest - Clicked on MyAccount Link 
+18:39:30.308 [main] INFO  testCases.TC001_AccountRegistrationTest - Clicked on Register Link 
+18:39:30.310 [main] INFO  testCases.TC001_AccountRegistrationTest - Providing customer details...
+18:39:30.794 [main] INFO  testCases.TC001_AccountRegistrationTest - Validating expected message...
+18:39:31.843 [main] INFO  testCases.TC001_AccountRegistrationTest - ***** Finished TC001_AccountRegistrationTest *****
+18:39:34.656 [main] INFO  testCases.TC002_LoginTest - ****** Starting TC_002_LoginTest ******
+18:39:36.066 [main] INFO  testCases.TC002_LoginTest - ****** Finished TC_002_LoginTest ******
+18:42:23.314 [main] DEBUG org.testng.TestNG - suiteXmlPath: "D:\automationtest\OpencartV121\master.xml"
+18:42:30.360 [main] INFO  testCases.TC001_AccountRegistrationTest - ***** Starting TC001_AccountRegistrationTest *****
+18:42:30.462 [main] INFO  testCases.TC001_AccountRegistrationTest - Clicked on MyAccount Link 
+18:42:31.228 [main] INFO  testCases.TC001_AccountRegistrationTest - Clicked on Register Link 
+18:42:31.231 [main] INFO  testCases.TC001_AccountRegistrationTest - Providing customer details...
+18:42:32.603 [main] INFO  testCases.TC001_AccountRegistrationTest - Validating expected message...
+18:42:32.629 [main] INFO  testCases.TC001_AccountRegistrationTest - ***** Finished TC001_AccountRegistrationTest *****
+18:42:36.186 [main] INFO  testCases.TC002_LoginTest - ****** Starting TC_002_LoginTest ******
+18:42:38.405 [main] INFO  testCases.TC002_LoginTest - ****** Finished TC_002_LoginTest ******
+19:18:07.933 [main] DEBUG org.testng.TestNG - suiteXmlPath: "D:\automationtest\OpencartV121\master.xml"
+19:18:11.040 [main] INFO  testCases.TC001_AccountRegistrationTest - ***** Starting TC001_AccountRegistrationTest *****
+19:18:11.134 [main] INFO  testCases.TC001_AccountRegistrationTest - Clicked on MyAccount Link 
+19:18:11.435 [main] INFO  testCases.TC001_AccountRegistrationTest - Clicked on Register Link 
+19:18:11.437 [main] INFO  testCases.TC001_AccountRegistrationTest - Providing customer details...
+19:18:12.676 [main] INFO  testCases.TC001_AccountRegistrationTest - Validating expected message...
+19:18:12.702 [main] INFO  testCases.TC001_AccountRegistrationTest - ***** Finished TC001_AccountRegistrationTest *****

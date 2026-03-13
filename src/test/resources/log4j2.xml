@@ -1,0 +1,567 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Configuration status="WARN">
+
+    <Properties>
+        <Property name="basePath">./logs</Property>
+    </Properties>
+
+    <Appenders>
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
+        </Console>
+
+        <RollingFile name="File"
+                     fileName="${basePath}/automation.log"
+                     filePattern="${basePath}/automation-%d{yyyy-MM-dd}.log">
+            <PatternLayout pattern="%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"/>
+            <SizeBasedTriggeringPolicy size="5000"/>
+        </RollingFile>
+    </Appenders>
+
+    <Loggers>
+        <Root level="debug">
+            <!--nếu không muốn tạo bất kỳ nhật ký nào thì cần tắt nó đi bằng cách để level là off -> cấp thấp nhất, all là cao nhất, thường hay dùng debug, info, debug và trace rất chi tiết nhà phát triển mới hiểu được-->
+            <!-- Here you can use multiple log levels All < Trace < Debug < Info < Warn < Error < Fatal < Off -->
+            <!-- <AppenderRef ref="Console"/> -->
+            <AppenderRef ref="File"/>
+        </Root>
+    </Loggers>
+
+</Configuration>
+
+        <!--Dưới đây là **bản dịch tiếng Việt gần như nguyên văn và đầy đủ nhất** từ lời giảng của thầy trong đoạn video bạn gửi.
+## Phần dịch tiếng Việt
+
+Được rồi, trong **bài trước** chúng ta đã bắt đầu **triển khai framework**.
+Là một phần của việc đó, chúng ta đã:
+
+* Tạo **cấu trúc thư mục (folder structure)**
+* Sau đó lấy một **test case về registration**
+* Làm một số thiết lập cơ bản
+* Tạo **page object classes** và **test case**
+* Thực thi (execute) test
+
+Bây giờ **hôm nay** chúng ta sẽ chuyển sang **bước tiếp theo**, đó là **thêm log vào test case**.
+
+## Log là gì?
+
+Trước tiên chúng ta cần hiểu:
+
+* **Log là gì**
+* Có **bao nhiêu loại log**
+* **Lợi ích của việc tạo log**
+
+Sau đó chúng ta sẽ xem **cách tạo log**.
+
+### Logging là gì?
+
+**Logging** nghĩa là:
+
+> Ghi lại tất cả các sự kiện (events) dưới dạng văn bản (text).
+
+Nói đơn giản:
+
+Khi bạn **chạy test case**, test case sẽ thực hiện nhiều **hành động** như:
+
+* mở ứng dụng
+* đăng nhập
+* đăng ký
+* thực hiện thao tác trên ứng dụng
+
+Những hành động này chính là **events**.
+
+Chúng ta có thể **ghi lại tất cả các event đó vào một file text**.
+Quá trình này được gọi là **logging process**.
+
+## Lợi ích của log file
+
+Thông thường có **2 loại log**:
+
+1️⃣ **Application logs**
+2️⃣ **Automation logs**
+
+### 1. Application logs
+
+Application logs nghĩa là gì?
+
+Khi **người dùng thực hiện hành động trên ứng dụng**, ở **phía backend** sẽ tạo ra **log file**.
+
+Ví dụ:
+
+* user login
+* user đăng ký
+* user thanh toán
+* user thay đổi thông tin
+
+Tất cả các hành động này đều **được ghi lại trong log file ở backend**.
+
+Người dùng **không nhìn thấy log này**, nhưng hệ thống vẫn **ghi lại toàn bộ hoạt động**.
+
+### Tại sao cần application log?
+
+Trong **môi trường production**, nếu có:
+
+* người dùng thực hiện **hành động trái phép**
+* hành vi đáng ngờ
+
+thì đội kỹ thuật có thể:
+
+* kiểm tra log
+* theo dõi hành động
+* thực hiện biện pháp cần thiết
+
+Ví dụ:
+
+* khóa tài khoản
+* tạm giữ tài khoản
+* điều tra hoạt động
+
+Nói cách khác:
+
+> Log file giúp **theo dõi toàn bộ hoạt động của người dùng**.
+
+Log file thường được tạo:
+
+* **liên tục**
+* **mỗi giây**
+* và có **team riêng phân tích log**
+
+Ngoài ra log cũng là một **cơ chế bảo mật của ứng dụng**.
+
+## Automation logs
+
+Trong **automation testing**, chúng ta cũng tạo **log file**.
+
+Vì:
+
+Test case của chúng ta cũng đang **thực hiện các hành động trên ứng dụng**.
+
+Ví dụ:
+
+* mở browser
+* mở website
+* nhập username
+* click login
+* submit form
+
+Chúng ta có thể **ghi lại tất cả các hành động này vào log file**.
+
+### Lợi ích của log trong automation
+
+Giả sử:
+
+Ngày mai **test case bị fail**.
+
+Thông tin này cũng **được ghi trong log file**.
+
+Đôi khi developer sẽ yêu cầu bạn **gửi log file**.
+
+Vì chỉ dựa vào:
+
+* UI
+* test steps
+* screenshot
+
+thì đôi khi **developer không đủ thông tin để phân tích lỗi**.
+
+Ví dụ:
+
+Bug có thể:
+
+* xảy ra trong **QA environment**
+* nhưng **không xảy ra trong DEV environment**
+
+Trong trường hợp đó developer sẽ yêu cầu:
+
+* test steps
+* screenshot
+* **log file**
+
+Sau khi đọc **log file**, developer có thể:
+
+* hiểu được vấn đề
+* phân tích lỗi
+* sửa bug
+
+## Các mức độ log (Log Levels)
+
+Có nhiều **log levels**:
+
+1️⃣ Trace
+2️⃣ Debug
+3️⃣ Info
+4️⃣ Warning
+5️⃣ Error
+6️⃣ Fatal
+7️⃣ Off
+8️⃣ All
+
+Nhưng **6 mức quan trọng nhất** là:
+
+* Trace
+* Debug
+* Info
+* Warning
+* Error
+* Fatal
+
+Những mức này được gọi là **log levels**.
+
+## Cách hoạt động của log level
+
+Ví dụ:
+
+### Nếu log level = TRACE
+
+Bạn sẽ nhận được:
+
+* Trace
+* Debug
+* Info
+* Warning
+* Error
+* Fatal
+
+→ tức là **tất cả log**
+
+### Nếu log level = DEBUG
+
+Bạn sẽ nhận được:
+
+* Debug
+* Info
+* Warning
+* Error
+* Fatal
+
+### Nếu log level = INFO
+
+Bạn sẽ nhận được:
+
+* Info
+* Warning
+* Error
+* Fatal
+### Nếu log level = WARN
+
+Bạn sẽ nhận được:
+
+* Warning
+* Error
+* Fatal
+
+### Nếu log level = ERROR
+
+Bạn sẽ nhận được:
+
+* Error
+* Fatal
+
+### Nếu log level = OFF
+
+Bạn sẽ **không nhận được log nào**.
+
+### Nếu log level = ALL
+
+Bạn sẽ nhận được **tất cả log**.
+
+## Hai khái niệm quan trọng
+
+Trong logging có **2 khái niệm quan trọng**:
+
+1️⃣ **Appenders**
+2️⃣ **Loggers**
+
+## Appenders là gì?
+
+Appender quyết định:
+
+> Log sẽ được ghi **ở đâu**.
+
+Có 2 nơi phổ biến:
+
+1️⃣ **Console**
+2️⃣ **File**
+
+### Console log
+
+Log hiển thị trong:
+
+* **console window**
+
+Ví dụ khi bạn chạy test trong:
+
+* Eclipse
+* IntelliJ
+
+### File log
+
+Log được ghi vào **file riêng**.
+
+### Nên dùng cái nào?
+
+Chúng ta **luôn ưu tiên FILE**.
+
+Vì:
+
+Log trong file:
+
+* dễ tải xuống
+* dễ chia sẻ
+* lưu trữ lâu dài
+
+### Console log có nhược điểm
+
+Console log:
+
+* chỉ tồn tại **khi test đang chạy**
+* phải **copy thủ công**
+* chạy test lại → **log cũ mất**
+
+Vì vậy **không phù hợp**.
+
+## Logger là gì?
+
+Logger quyết định:
+
+> **Loại log nào sẽ được ghi**
+
+Ví dụ:
+
+* Info
+* Debug
+* Error
+
+## Tóm lại
+
+**Appender** → quyết định **log được ghi ở đâu**
+**Logger** → quyết định **log level**
+
+## Các bước để tạo log trong automation
+
+Chỉ cần **3 bước**.
+
+### Bước 1: Tạo file cấu hình
+
+File:
+
+```
+log4j2.xml
+```
+
+File này dùng để cấu hình:
+
+* appenders
+* loggers
+
+### Bước 2: Update Base Class
+
+### Bước 3: Thêm log message trong test case
+
+## Log4j2 là gì?
+
+Log4j2 là:
+
+> Thư viện logging do **Apache Foundation** phát triển.
+
+Tương tự như:
+
+Apache POI dùng cho **Excel**.
+
+## Thêm dependency vào pom.xml
+
+Chúng ta cần thêm dependency:
+
+```
+log4j-core
+log4j-api
+Sau khi thêm dependency:
+
+Chạy:
+
+```
+Maven → Update Project
+```
+## Tạo file cấu hình
+
+File:
+
+```
+log4j2.xml
+```
+
+Phải đặt trong:
+
+```
+src/test/resources
+```
+
+Không đặt ở nơi khác
+
+## Cấu trúc file log4j2.xml
+
+File có **2 phần chính**:
+
+1️⃣ **Appenders**
+2️⃣ **Loggers**
+
+### Appenders
+
+Quyết định:
+
+log được ghi ở đâu
+
+Có 2 loại:
+
+* Console
+* Rolling File
+
+### Rolling File
+
+Rolling file nghĩa là:
+
+Khi file log **quá lớn**, hệ thống sẽ:
+
+* lưu file cũ
+* tạo file mới
+
+## Loggers
+
+Trong logger chúng ta cấu hình:
+
+* log level
+* appender reference
+
+Ví dụ:
+
+```
+level="info"
+```
+
+## Đường dẫn log file
+
+Trong file có:
+
+```
+basePath = ./logs
+```
+
+Nghĩa là:
+
+log file sẽ được tạo trong:
+
+```
+project/logs
+```
+
+Tên file log:
+
+```
+automation.log
+```
+
+Nếu file log quá lớn:
+
+hệ thống sẽ tạo file mới với **timestamp**.
+
+Ví dụ:
+
+```
+automation-2026-03-08.log
+```
+
+## Log level nên dùng
+
+Thông thường:
+
+```
+INFO
+```
+
+### Khi nào dùng DEBUG?
+
+Nếu developer yêu cầu:
+
+```
+DEBUG
+```
+
+Debug log sẽ ghi lại:
+
+* toàn bộ request
+* transaction giữa client và server
+
+Log này **rất chi tiết**.
+
+Tester thường **không hiểu log này**.
+
+Developer mới hiểu.
+
+## Kết luận
+
+File **log4j2.xml** là **template cấu hình log**.
+
+Bạn chỉ cần:
+
+* giữ nguyên file
+* đặt vào project
+* thay đổi log level khi cần
+
+## Một điểm quan trọng
+
+Khi log level =
+
+```
+INFO
+```
+
+Log file chỉ chứa:
+
+```
+automation logs
+```
+
+Nếu log level =
+
+```
+DEBUG
+TRACE
+ALL
+```
+
+Log file sẽ chứa:
+
+* automation logs
+* application logs
+
+
+## Tổng kết
+
+Chúng ta đã hiểu:
+
+* Logging là gì
+* Các log levels
+* Appenders
+* Loggers
+* File cấu hình log4j2.xml
+* Cách cấu hình log trong automation
+
+Khi file log đạt 5000 KB (~5MB) thì hệ thống sẽ:
+
+1️⃣ Giữ lại file cũ
+2️⃣ Tạo file log mới
+Ví dụ:
+
+logs/
+   automation.log
+   automation-2026-03-08.log
+   automation-2026-03-09.log
+
+→ đây gọi là Rolling Log File
+Với config của bạn:
+
+Tất cả test case → ghi vào 1 file log
+
+Khi file quá lớn → Log4j2 tự tạo file mới
+-->

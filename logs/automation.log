@@ -1,0 +1,20 @@
+19:18:14.819 [main] INFO  testCases.TC002_LoginTest - ****** Starting TC_002_LoginTest ******
+19:18:16.044 [main] INFO  testCases.TC002_LoginTest - ****** Finished TC_002_LoginTest ******
+19:25:18.632 [main] DEBUG org.testng.TestNG - suiteXmlPath: "D:\automationtest\OpencartV121\master.xml"
+19:25:22.811 [main] INFO  testCases.TC001_AccountRegistrationTest - ***** Starting TC001_AccountRegistrationTest *****
+19:25:23.025 [main] INFO  testCases.TC001_AccountRegistrationTest - Clicked on MyAccount Link 
+19:25:23.583 [main] INFO  testCases.TC001_AccountRegistrationTest - Clicked on Register Link 
+19:25:23.586 [main] INFO  testCases.TC001_AccountRegistrationTest - Providing customer details...
+19:25:25.957 [main] INFO  testCases.TC001_AccountRegistrationTest - Validating expected message...
+19:25:26.018 [main] INFO  testCases.TC001_AccountRegistrationTest - ***** Finished TC001_AccountRegistrationTest *****
+19:25:29.743 [main] INFO  testCases.TC002_LoginTest - ****** Starting TC_002_LoginTest ******
+19:25:31.638 [main] INFO  testCases.TC002_LoginTest - ****** Finished TC_002_LoginTest ******
+19:27:37.662 [main] DEBUG org.testng.TestNG - suiteXmlPath: "D:\automationtest\OpencartV121\master.xml"
+19:27:41.296 [main] INFO  testCases.TC001_AccountRegistrationTest - ***** Starting TC001_AccountRegistrationTest *****
+19:27:41.481 [main] INFO  testCases.TC001_AccountRegistrationTest - Clicked on MyAccount Link 
+19:27:41.963 [main] INFO  testCases.TC001_AccountRegistrationTest - Clicked on Register Link 
+19:27:41.969 [main] INFO  testCases.TC001_AccountRegistrationTest - Providing customer details...
+19:27:43.866 [main] INFO  testCases.TC001_AccountRegistrationTest - Validating expected message...
+19:27:43.919 [main] INFO  testCases.TC001_AccountRegistrationTest - ***** Finished TC001_AccountRegistrationTest *****
+19:27:45.905 [main] INFO  testCases.TC002_LoginTest - ****** Starting TC_002_LoginTest ******
+19:27:47.571 [main] INFO  testCases.TC002_LoginTest - ****** Finished TC_002_LoginTest ******
